@@ -27,7 +27,7 @@ BASE = os.path.join(ICI, 'base.json')
 ETAT = os.path.join(ICI, 'etat.json')
 JOURNAL = os.path.join(ICI, 'journal.txt')
 UTILISATEUR = 'sebreaze'
-RETRAITS_WL = False   # retraits de la wantlist Discogs : coupés le 14/12 (retraits par erreur), à rétablir après correction
+RETRAITS_WL = True   # retraits de la wantlist Discogs (✕ dans l'app depuis plus de 24 h) ; False = on note sans retirer
 TOKEN = os.environ.get('DISCOGS_TOKEN', '').strip()
 PARIS = ZoneInfo('Europe/Paris')
 MAINTENANT = dt.datetime.now(PARIS)
