@@ -557,7 +557,9 @@ def synchro_wantlist(M, etat, srv, poss, arts_base, refs, attente, remettre_seul
     if not RETRAITS_WL:   # 14/12 : retraits suspendus le temps de comprendre des retraits par erreur ; on note seulement
         for i in retrait_d + refus[:60]:
             cles_x = [k for k, v in srv['veux'].items() if v == -1 and ident_cle(k) == i][:3]
-            log('Wantlist (pas retiré, suspendu) :', i, 'écarté via', cles_x, '| retrait_d' if i in retrait_d else '| refus')
+            cles_a = [(k, cle_vers_rel.get(k), ident_cle(k)) for k in srv['veux'] if srv['veux'][k] == 1 and cle_vers_rel.get(k) in Did[i]][:3]
+            log('Wantlist (pas retiré, suspendu) :', i, Did[i][:3], 'écarté via', cles_x, '| voulu', cles_a, '| retrait_d' if i in retrait_d else '| refus',
+                '| dans S' if i in S else '')
         retrait_d, refus = [], []
     for i in retrait_d + refus[:60]:
         for r in Did[i]:
