@@ -1,0 +1,62 @@
+# Vinyles de Seb : collection Discogs, pochettes, nouveautés, recommandations et titres suivis,
+# puis envoi du catalogue sur le serveur et notification sur le téléphone s'il y a du nouveau.
+# Dépôt public : les minutes GitHub Actions sont gratuites et illimitées.
+name: Vinyles - mise à jour
+on:
+  schedule:
+    - cron: "17 * * * *"   # deux fois par heure : decider.py choisit (grand tour du matin, travail en cours, ajouts…)
+    - cron: "47 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode: { description: "complet ou collection", default: complet }
+  push:
+    branches: [main]
+    paths: ["lancer.txt"]   # relance manuelle
+permissions:
+  contents: write
+concurrency: { group: vinyles, cancel-in-progress: false }
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Bonne heure ?
+        id: heure
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then python3 decider.py
+          else
+            M="${{ github.event.inputs.mode == 'collection' && 'collection' || 'complet' }}"
+            echo "go=oui" >> "$GITHUB_OUTPUT"; echo "mode=$M" >> "$GITHUB_OUTPUT"
+            echo "budget=$([ "$M" = collection ] && echo 40 || echo 60)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Mise à jour depuis Discogs
+        if: steps.heure.outputs.go == 'oui'
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          CLE_MAJ: ${{ secrets.CLE_MAJ }}
+          MODE: ${{ steps.heure.outputs.mode }}
+          BUDGET_MIN: ${{ steps.heure.outputs.budget }}
+        run: python3 maj.py
+      - name: Envoi sur le serveur
+        if: steps.heure.outputs.go == 'oui'
+        env:
+          SERVEUR: ${{ secrets.SFTP_SERVEUR }}
+          UTILISATEUR: ${{ secrets.SFTP_UTILISATEUR }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_MOT_DE_PASSE }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          lftp --env-password -u "$UTILISATEUR" -e "set sftp:auto-confirm yes; set net:max-retries 2; set cmd:fail-exit yes; mkdir -p -f /SebG_2023/vinyles/data; put catalogue.json -o /SebG_2023/vinyles/data/catalogue.json; quit" "sftp://$SERVEUR"
+      - name: Enregistrer
+        if: steps.heure.outputs.go == 'oui'
+        run: |
+          git config user.name "Vinyles (automatique)"
+          git config user.email "actions@users.noreply.github.com"
+          git add catalogue.json etat.json journal.txt nouv.txt
+          git diff --cached --quiet && echo "Rien de nouveau" || { git commit -q -m "Mise à jour du $(TZ=Europe/Paris date +%d/%m %H:%M)"; git pull -q --rebase -X theirs && git push -q; }
+      - name: Notification
+        if: steps.heure.outputs.go == 'oui'
+        run: |
+          echo "Nouveautés : $(cat nouv.txt)"
+          curl -fsS "https://sebastien-galdeano.com/vinyles/api.php?action=notifier" || echo "Notification non envoyée"
