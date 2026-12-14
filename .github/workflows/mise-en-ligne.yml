@@ -1,0 +1,80 @@
+# Met en ligne sur IONOS (SFTP) les fichiers modifiés du dépôt privé sites-ionos, au même chemin.
+# Elle tourne ici, dans un dépôt public, pour ne pas consommer le quota de minutes du dépôt privé.
+# Ne supprime jamais rien sur le serveur. config.php, push-cles.php et le catalogue des vinyles ne sont jamais envoyés.
+# mise-en-ligne.txt garde le dernier commit de sites-ionos mis en ligne. Les noms des fichiers ne sont pas affichés (journal public).
+name: Mettre en ligne
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # vérifie s'il y a du nouveau dans sites-ionos
+  workflow_dispatch:
+    inputs:
+      dossier:
+        description: "Renvoyer tout un dossier (ex. SebG_2023/ppghand), sinon vide"
+        required: false
+permissions:
+  contents: write
+concurrency: { group: mise-en-ligne, cancel-in-progress: false }
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Du nouveau ?
+        id: neuf
+        env:
+          GH_TOKEN: ${{ secrets.SITES_TOKEN }}
+          DOSSIER: ${{ github.event.inputs.dossier }}
+        run: |
+          TETE=$(gh api repos/galdeanosebastien/sites-ionos/commits/main -q .sha)
+          AVANT=$(cat mise-en-ligne.txt 2>/dev/null || true)
+          echo "tete=$TETE" >> "$GITHUB_OUTPUT"
+          if [ -z "$DOSSIER" ] && [ "$TETE" = "$AVANT" ]; then echo "Rien de nouveau"; echo "go=non" >> "$GITHUB_OUTPUT"; else echo "go=oui" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.neuf.outputs.go == 'oui'
+        with:
+          repository: galdeanosebastien/sites-ionos
+          token: ${{ secrets.SITES_TOKEN }}
+          ref: ${{ steps.neuf.outputs.tete }}
+          fetch-depth: 0
+          path: site
+      - name: Liste des fichiers à envoyer
+        if: steps.neuf.outputs.go == 'oui'
+        env:
+          DOSSIER: ${{ github.event.inputs.dossier }}
+        run: |
+          AVANT=$(cat mise-en-ligne.txt 2>/dev/null || true)
+          cd site
+          if [ -n "$DOSSIER" ]; then git ls-files -- "$DOSSIER" > ../liste.txt
+          elif [ -z "$AVANT" ] || ! git cat-file -e "$AVANT" 2>/dev/null; then git ls-files > ../liste.txt
+          else git diff --name-only --diff-filter=ACMR "$AVANT" HEAD > ../liste.txt; fi
+          cd ..
+          grep -vE '^(\.github/|README\.md$|\.gitignore$)|(^|/)(config|push-cles)\.php$|^SebG_2023/vinyles/data/catalogue\.json$' liste.txt > envoi.txt || true
+          echo "$(wc -l < envoi.txt) fichier(s) à envoyer"
+      - name: Envoi SFTP
+        if: steps.neuf.outputs.go == 'oui'
+        env:
+          SERVEUR: ${{ secrets.SFTP_SERVEUR }}
+          UTILISATEUR: ${{ secrets.SFTP_UTILISATEUR }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_MOT_DE_PASSE }}
+        run: |
+          [ -s envoi.txt ] || { echo "Rien à envoyer"; exit 0; }
+          sudo apt-get install -y -qq lftp > /dev/null
+          {
+            echo "set sftp:auto-confirm yes"; echo "set net:max-retries 2"; echo "set cmd:fail-exit yes"
+            while IFS= read -r f; do
+              d=$(dirname "$f")
+              printf 'mkdir -p -f "/%s"\nput "site/%s" -o "/%s"\n' "$d" "$f" "$f"
+            done < envoi.txt
+            echo "quit"
+          } > lot.lftp
+          lftp --env-password -u "$UTILISATEUR" -e "source lot.lftp" "sftp://$SERVEUR" > /dev/null
+          echo "✅ $(wc -l < envoi.txt) fichier(s) en ligne"
+      - name: Noter le commit mis en ligne
+        if: steps.neuf.outputs.go == 'oui' && github.event.inputs.dossier == ''
+        run: |
+          echo "${{ steps.neuf.outputs.tete }}" > mise-en-ligne.txt
+          git config user.name "Mise en ligne (automatique)"
+          git config user.email "actions@users.noreply.github.com"
+          git add mise-en-ligne.txt
+          git diff --cached --quiet || { git commit -q -m "Mis en ligne : sites-ionos ${{ steps.neuf.outputs.tete }}"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done; }
