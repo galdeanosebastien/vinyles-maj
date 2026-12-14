@@ -27,6 +27,7 @@ BASE = os.path.join(ICI, 'base.json')
 ETAT = os.path.join(ICI, 'etat.json')
 JOURNAL = os.path.join(ICI, 'journal.txt')
 UTILISATEUR = 'sebreaze'
+RETRAITS_WL = False   # retraits de la wantlist Discogs : coupés le 14/12 (retraits par erreur), à rétablir après correction
 TOKEN = os.environ.get('DISCOGS_TOKEN', '').strip()
 PARIS = ZoneInfo('Europe/Paris')
 MAINTENANT = dt.datetime.now(PARIS)
@@ -553,6 +554,11 @@ def synchro_wantlist(M, etat, srv, poss, arts_base, refs, attente, remettre_seul
         if r and extras.appel(M, 'PUT', f'/users/{UTILISATEUR}/wants/{r}'):
             ok.add(i)
             log('Wantlist Discogs : ajouté', A.get(i), r)
+    if not RETRAITS_WL:   # 14/12 : retraits suspendus le temps de comprendre des retraits par erreur ; on note seulement
+        for i in retrait_d + refus[:60]:
+            cles_x = [k for k, v in srv['veux'].items() if v == -1 and ident_cle(k) == i][:3]
+            log('Wantlist (pas retiré, suspendu) :', i, 'écarté via', cles_x, '| retrait_d' if i in retrait_d else '| refus')
+        retrait_d, refus = [], []
     for i in retrait_d + refus[:60]:
         for r in Did[i]:
             if extras.appel(M, 'DELETE', f'/users/{UTILISATEUR}/wants/{r}'):

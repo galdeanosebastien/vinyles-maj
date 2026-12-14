@@ -1,0 +1,9 @@
+name: Remettre dans la wantlist
+on: { workflow_dispatch: {} }
+jobs:
+  remettre:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 remettre.py
+        env: { DISCOGS_TOKEN: "${{ secrets.DISCOGS_TOKEN }}" }
