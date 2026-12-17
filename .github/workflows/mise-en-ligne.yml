@@ -68,7 +68,12 @@ jobs:
             done < envoi.txt
             echo "quit"
           } > lot.lftp
-          lftp --env-password -u "$UTILISATEUR" -e "source lot.lftp" "sftp://$SERVEUR" > /dev/null
+          ok=0
+          for essai in 1 2 3 4 5; do   # IONOS refuse parfois la connexion quelques minutes vers 6 h : on réessaie
+            lftp --env-password -u "$UTILISATEUR" -e "source lot.lftp" "sftp://$SERVEUR" > /dev/null && { ok=1; break; }
+            echo "Essai $essai refusé, nouvel essai dans 2 min"; sleep 120
+          done
+          [ $ok = 1 ] || { echo "Serveur indisponible : rien n'est noté, la prochaine vérification réessaiera"; exit 1; }
           echo "✅ $(wc -l < envoi.txt) fichier(s) en ligne"
       - name: Noter le commit mis en ligne
         if: steps.neuf.outputs.go == 'oui' && github.event.inputs.dossier == ''

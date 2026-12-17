@@ -47,7 +47,13 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.SFTP_MOT_DE_PASSE }}
         run: |
           sudo apt-get install -y -qq lftp > /dev/null
-          lftp --env-password -u "$UTILISATEUR" -e "set sftp:auto-confirm yes; set net:max-retries 2; set cmd:fail-exit yes; mkdir -p -f /SebG_2023/vinyles/data; put catalogue.json -o /SebG_2023/vinyles/data/catalogue.json; quit" "sftp://$SERVEUR"
+          # Vers 6 h, IONOS refuse parfois la connexion quelques minutes (« Login incorrect ») : on réessaie,
+          # et si ça ne passe toujours pas, on n'échoue pas : le travail est enregistré et la prochaine mise à jour renverra le catalogue.
+          for essai in 1 2 3 4 5; do
+            lftp --env-password -u "$UTILISATEUR" -e "set sftp:auto-confirm yes; set net:max-retries 2; set cmd:fail-exit yes; mkdir -p -f /SebG_2023/vinyles/data; put catalogue.json -o /SebG_2023/vinyles/data/catalogue.json; quit" "sftp://$SERVEUR" && { echo "Catalogue envoyé"; exit 0; }
+            echo "Essai $essai refusé, nouvel essai dans 2 min"; sleep 120
+          done
+          echo "::warning::Catalogue non envoyé (serveur indisponible), il partira avec la prochaine mise à jour"
       - name: Enregistrer
         if: steps.heure.outputs.go == 'oui'
         run: |
