@@ -75,6 +75,12 @@ jobs:
           done
           [ $ok = 1 ] || { echo "Serveur indisponible : rien n'est noté, la prochaine vérification réessaiera"; exit 1; }
           echo "✅ $(wc -l < envoi.txt) fichier(s) en ligne"
+      - name: Réveiller Le Vestiaire (nouvelle version prête tout de suite)
+        if: steps.neuf.outputs.go == 'oui'
+        env:
+          REVEIL: ${{ secrets.LV_REVEIL_URL }}
+        run: |
+          if [ -n "$REVEIL" ] && grep -q '^levestiairepchb/' envoi.txt 2>/dev/null; then curl -s -o /dev/null --max-time 60 "$REVEIL" && echo "Le Vestiaire réveillé" || echo "Réveil impossible (pas grave)"; fi
       - name: Noter le commit mis en ligne
         if: steps.neuf.outputs.go == 'oui' && github.event.inputs.dossier == ''
         run: |
