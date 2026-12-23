@@ -1,42 +1,6 @@
-2026-12-23T11:32:03.647875+01:00
+2026-12-23T12:26:55.225839+01:00
 Collection Discogs : 947 disques
-Titres voulus : 140 suivis, 0 nouveaux vinyles
-Wantlist Discogs : retiré m106286 2897159
-Wantlist Discogs : retiré m106286 1021858
-Wantlist Discogs : retiré m106286 4601228
-Wantlist Discogs : retiré m122932 766951
-Wantlist Discogs : retiré m122932 6493353
-Wantlist Discogs : retiré m122932 1200881
-Wantlist Discogs : retiré m122932 3590928
-Wantlist Discogs : retiré m122933 2954919
-Wantlist Discogs : retiré m122933 2231939
-Wantlist Discogs : retiré m122933 4854292
-Wantlist Discogs : retiré m122933 4883603
-Wantlist Discogs : retiré m123018 3020822
-Wantlist Discogs : retiré m123018 4870416
-Wantlist Discogs : retiré m123023 7278626
-Wantlist Discogs : retiré m123023 5685772
-Wantlist Discogs : retiré m123023 1456511
-Wantlist Discogs : retiré m123124 5036292
-Wantlist Discogs : retiré m123124 5939713
-Wantlist Discogs : retiré m123124 5608470
-Wantlist Discogs : retiré m123124 480024
-Wantlist Discogs : retiré m123124 3020902
-Wantlist Discogs : retiré m123124 1696663
-Wantlist Discogs : retiré m161938 1872453
-Wantlist Discogs : retiré m161938 1021895
-Wantlist Discogs : retiré m161938 3601680
-Wantlist Discogs : retiré m161938 6611139
-Wantlist Discogs : retiré m196388 7176064
-Wantlist Discogs : retiré m196388 3580259
-Wantlist Discogs : retiré m196388 3074309
-Wantlist Discogs : retiré m196388 1963078
-Wantlist Discogs : retiré m72878 3544205
-Wantlist Discogs : retiré m72878 1456514
-Wantlist Discogs : retiré m72878 2199403
-Wantlist Discogs : retiré m72885 7929618
-Wantlist Discogs : retiré m72885 6539529
-Wantlist Discogs : retiré m72885 517807
-Wantlist : 0 envoyés sur Discogs, 10 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
+Titres voulus : 141 suivis, 0 nouveaux vinyles
+Wantlist : 0 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
 Badges : titres connus pour 6224 albums sur 6224
 Catalogue : 644 artistes, 7251 albums, 295 nouveautés (0 aujourd'hui)
