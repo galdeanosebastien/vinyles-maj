@@ -1,7 +1,6 @@
-2026-12-23T08:51:31.974084+01:00
+2026-12-23T10:01:52.719241+01:00
 Collection Discogs : 947 disques
 Titres voulus : 140 suivis, 0 nouveaux vinyles
-Wantlist Discogs : ajouté r39499680 39499680
-Wantlist : 1 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
+Wantlist : 0 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
 Badges : titres connus pour 6224 albums sur 6224
 Catalogue : 644 artistes, 7251 albums, 295 nouveautés (0 aujourd'hui)
