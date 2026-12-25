@@ -1,34 +1,6 @@
-2026-12-25T08:53:23.182498+01:00
+2026-12-25T09:59:48.260564+01:00
 Collection Discogs : 949 disques
 Titres voulus : 141 suivis, 0 nouveaux vinyles
 Wantlist : 0 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
-1/645 artistes
-26/645 artistes
-51/645 artistes
-76/645 artistes
-101/645 artistes
-126/645 artistes
-151/645 artistes
-176/645 artistes
-201/645 artistes
-226/645 artistes
-251/645 artistes
-276/645 artistes
-301/645 artistes
-326/645 artistes
-351/645 artistes
-Nouveauté : Miles Davis - Trinity Of Blue 2025
-376/645 artistes
-401/645 artistes
-426/645 artistes
-451/645 artistes
-476/645 artistes
-501/645 artistes
-526/645 artistes
-551/645 artistes
-576/645 artistes
-601/645 artistes
-626/645 artistes
-Pour toi : 33 albums
-Badges : titres connus pour 6223 albums sur 6224
-Catalogue : 645 artistes, 7253 albums, 297 nouveautés (1 aujourd'hui)
+Badges : titres connus pour 6224 albums sur 6224
+Catalogue : 645 artistes, 7253 albums, 297 nouveautés (0 aujourd'hui)
