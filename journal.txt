@@ -1,8 +1,7 @@
-2026-12-25T02:21:39.172523+01:00
+2026-12-25T04:00:56.521524+01:00
 Collection Discogs : 949 disques
 Titres voulus : 141 suivis, 0 nouveaux vinyles
-Wantlist : 0 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 1 retirés de l'app
-Nouvel artiste : Symphony Of Unity - 1 albums vinyle
-Recos auto : Symphony Of Unity ['ADÉLA - Prima', 'Miley - Bass Persuades', 'PinkPantheress - Girl Like Me', 'Muna - Dancing On The Wall']
+Wantlist Discogs : ajouté r29748343 1375220
+Wantlist : 1 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
 Badges : titres connus pour 6223 albums sur 6223
 Catalogue : 645 artistes, 7252 albums, 296 nouveautés (0 aujourd'hui)
