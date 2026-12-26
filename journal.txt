@@ -1,8 +1,6 @@
-2026-12-26T22:15:35.426950+01:00
+2026-12-26T22:47:02.732052+01:00
 Collection Discogs : 952 disques
 Titres voulus : 141 suivis, 0 nouveaux vinyles
 Wantlist : 0 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
-Nouvel artiste : Hugel - 1 albums vinyle
-Recos auto : Hugel ['Brian Jackson - Now More Than Ever', 'Mr. Fingers - Leev Ur Mynd', 'Merle - Merle Likes 2 Dance EP', 'Vince Watson - Eminesence']
-Badges : titres connus pour 6223 albums sur 6224
+Badges : titres connus pour 6224 albums sur 6224
 Catalogue : 646 artistes, 7256 albums, 300 nouveautés (0 aujourd'hui)
