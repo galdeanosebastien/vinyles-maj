@@ -1,17 +1,6 @@
-2026-12-28T21:22:12.099973+01:00
+2026-12-28T22:23:37.894811+01:00
 Collection Discogs : 952 disques
 Titres voulus : 141 suivis, 0 nouveaux vinyles
-Wantlist Discogs : retiré m1257596 6472610
-Wantlist Discogs : retiré m146690 5603809
-Wantlist Discogs : retiré m146690 1173812
-Wantlist Discogs : retiré m146690 605320
-Wantlist Discogs : retiré m146698 471371
-Wantlist Discogs : retiré m146698 2478826
-Wantlist Discogs : retiré m146698 7196622
-Wantlist Discogs : retiré m177887 951228
-Wantlist Discogs : retiré m177887 1045746
-Wantlist Discogs : retiré m35632 202891
-Wantlist Discogs : retiré m35840 803641
-Wantlist : 0 envoyés sur Discogs, 6 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
+Wantlist : 0 envoyés sur Discogs, 0 retirés de Discogs, 10 venus de Discogs, 0 retirés de l'app
 Badges : titres connus pour 6227 albums sur 6227
 Catalogue : 646 artistes, 7259 albums, 305 nouveautés (0 aujourd'hui)
